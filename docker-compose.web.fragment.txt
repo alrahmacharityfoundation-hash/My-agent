@@ -1,0 +1,9 @@
+  web:
+    build:
+      context: ./web
+    container_name: my-agent-web
+    ports:
+      - "80:80"
+    depends_on:
+      - api
+    restart: unless-stopped
