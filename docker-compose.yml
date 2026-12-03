@@ -1,0 +1,15 @@
+services:
+  api:
+    build:
+      context: ./api
+    container_name: my-agent-api
+    ports:
+      - "8000:8000"
+    volumes:
+      - my-agent-data:/app/data
+    env_file:
+      - .env
+    restart: unless-stopped
+
+volumes:
+  my-agent-data:
